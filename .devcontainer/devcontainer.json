@@ -1,0 +1,32 @@
+// .devcontainer/devcontainer.json
+{
+    "name": "Angular Dev",
+    // Use the Dockerfile above
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    // Forward the Angular dev server port
+    "forwardPorts": [
+        4200
+    ],
+
+    "runArgs": ["-p", "4200:4200"],
+    // After the container is created, install your npm dependencies
+    "postCreateCommand": "npm install",
+    // Use the non-root 'node' user provided by the base image
+    "remoteUser": "node",
+    // VS Code customizations inside the container
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "typescript.tsdk": "node_modules/typescript/lib"
+            },
+            "extensions": [
+                "angular.ng-template",
+                "esbenp.prettier-vscode",
+                "dbaeumer.vscode-eslint",
+                "ms-vscode.vscode-typescript-next"
+            ]
+        }
+    }
+}
